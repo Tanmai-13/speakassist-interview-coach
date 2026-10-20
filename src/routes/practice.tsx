@@ -24,7 +24,7 @@ function Practice() {
   const [idx, setIdx] = useState(0);
   const { practiced, toggle, reset } = usePracticed();
   const list = useMemo(() => (cat === "All" ? PRACTICE_QUESTIONS : PRACTICE_QUESTIONS.filter((q) => q.category === cat)), [cat]);
-  const q = list[idx % list.length];
+  const q = list[idx % list.length]!;
   const done = PRACTICE_QUESTIONS.filter((p) => practiced.includes(p.id)).length;
 
   return (

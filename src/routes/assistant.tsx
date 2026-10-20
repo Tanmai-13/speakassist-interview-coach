@@ -62,7 +62,7 @@ function Assistant() {
   };
 
   const sample = () => {
-    const q = SAMPLE_QUESTIONS[Math.floor(Math.random() * SAMPLE_QUESTIONS.length)];
+    const q = SAMPLE_QUESTIONS[Math.floor(Math.random() * SAMPLE_QUESTIONS.length)] ?? "Tell me about yourself.";
     setQuestion(q);
   };
 
