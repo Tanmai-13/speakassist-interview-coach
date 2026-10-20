@@ -32,9 +32,9 @@ const json = (body: unknown, status = 200) => Response.json(body, { status });
 export const Route = createFileRoute("/api/generate-answer")({
   server: {
     handlers: {
-      GET: async () => json({ configured: !!process.env.LOVABLE_API_KEY }),
+      GET: async () => json({ configured: !!process.env['LOVABLE_API_KEY'] }),
       POST: async ({ request }) => {
-        const apiKey = process.env.LOVABLE_API_KEY;
+        const apiKey = process.env['LOVABLE_API_KEY'];
         if (!apiKey) return json({ error: "AI is not configured on the server.", demo: true }, 503);
 
         let input: z.infer<typeof InputSchema>;

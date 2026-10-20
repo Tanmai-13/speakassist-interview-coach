@@ -22,7 +22,7 @@ export function useDictation(onText: (t: string) => void) {
     rec.lang = "en-IN";
     rec.interimResults = false;
     rec.continuous = false;
-    rec.onresult = (e) => onText(Array.from(e.results).map((r) => r[0].transcript).join(" "));
+    rec.onresult = (e) => onText(Array.from(e.results).map((r) => r[0]?.transcript ?? "").join(" "));
     rec.onerror = (e) =>
       setError(e.error === "not-allowed" ? "Microphone permission was denied. You can type the question instead." : "Could not hear clearly. Please try again or type the question.");
     rec.onend = () => setListening(false);

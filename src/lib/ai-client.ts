@@ -25,7 +25,7 @@ export async function generateAnswer(question: string, profile: Profile, signal?
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, profile: rest, answerLength, language: "Roman Telugu" }),
-    signal,
+    signal: signal ?? null,
   });
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error(data?.error ?? "Something went wrong. Please try again.");
