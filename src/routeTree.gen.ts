@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ApiGenerateAnswerRouteImport } from './routes/api/generate-answer'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +21,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGenerateAnswerRoute = ApiGenerateAnswerRouteImport.update({
@@ -31,31 +49,62 @@ const ApiGenerateAnswerRoute = ApiGenerateAnswerRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
   '/api/generate-answer': typeof ApiGenerateAnswerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
   '/api/generate-answer': typeof ApiGenerateAnswerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
   '/api/generate-answer': typeof ApiGenerateAnswerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/profile' | '/api/generate-answer'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/practice'
+    | '/profile'
+    | '/saved'
+    | '/api/generate-answer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/profile' | '/api/generate-answer'
-  id: '__root__' | '/' | '/profile' | '/api/generate-answer'
+  to:
+    | '/'
+    | '/assistant'
+    | '/practice'
+    | '/profile'
+    | '/saved'
+    | '/api/generate-answer'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/practice'
+    | '/profile'
+    | '/saved'
+    | '/api/generate-answer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  PracticeRoute: typeof PracticeRoute
   ProfileRoute: typeof ProfileRoute
+  SavedRoute: typeof SavedRoute
   ApiGenerateAnswerRoute: typeof ApiGenerateAnswerRoute
 }
 
@@ -68,11 +117,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/generate-answer': {
@@ -87,7 +157,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  PracticeRoute: PracticeRoute,
   ProfileRoute: ProfileRoute,
+  SavedRoute: SavedRoute,
   ApiGenerateAnswerRoute: ApiGenerateAnswerRoute,
 }
 export const routeTree = rootRouteImport
